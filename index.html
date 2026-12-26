@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acorn: Lost in the Hollow Wood – free 3D adventure game</title>
+<meta name="description" content="Play Acorn: Lost in the Hollow Wood for free in your browser. A slightly spooky 3D adventure about a round little deer looking for his mother. 14 levels, bosses, combos, and co-op for up to 3 players.">
+<meta property="og:title" content="Acorn: Lost in the Hollow Wood">
+<meta property="og:description" content="A free, slightly spooky 3D adventure in your browser. Play alone or with 1 or 2 friends.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hollow-wood-games.github.io/acorn/hero.jpg">
+<meta name="theme-color" content="#0a1626">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--night:#0a1626;--deep:#10253a;--moon:#dcebf5;--soft:#a9c3d4;--ember:#ff8a3c;--bark:#2a1308;--glow:#6fe3dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--moon);font:17px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 34px;background:var(--ember);color:#1c0b02;border-radius:12px;text-decoration:none;font-weight:800;font-size:21px;line-height:1.2}
+.btn small{font-size:14px;font-weight:600}
+.btn:hover{background:#ffa15f}
+nav{position:sticky;top:0;z-index:5;background:var(--night);display:flex;align-items:center;gap:6px 26px;padding:10px max(5vw,18px)}
+nav b{font-size:20px;margin-right:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{color:var(--glow)}
+.hero{position:relative;min-height:min(86vh,860px);display:flex;align-items:flex-end;background:#0a1626 url(hero.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a162600 35%,#0a1626)}
+.hero .in{position:relative;width:100%;display:grid;gap:18px}
+.hero h1{font-size:clamp(54px,11vw,132px);letter-spacing:.01em;text-shadow:0 4px 24px #000a}
+.hero h1 span{display:block;font-size:.3em;letter-spacing:0;margin-top:.25em}
+.hero p{font-size:19px;max-width:34ch;text-shadow:0 1px 8px #000}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,72px);align-items:center}
+.two>div{display:grid;gap:18px}
+.two img,.pics img{border-radius:12px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ember{background:var(--bark);color:#ffe3cc}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.pics figure{margin:0}
+.pics figcaption{margin-top:8px;color:var(--soft)}
+.pics .big{grid-column:span 2;grid-row:span 2}
+.pics .big img{height:calc(100% - 36px);aspect-ratio:auto}
+.path{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:19px;font-weight:700}
+.path li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--glow);margin-right:10px}
+.deep{background:var(--deep)}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:12px}
+ol.steps li::marker{color:var(--ember);font-weight:800}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:32px 0 0}
+dt{color:var(--soft)}dd{margin:0;font-weight:700;font-size:19px}
+.note{color:var(--soft);font-size:16px}
+.get{text-align:center;display:grid;justify-items:center;gap:22px}
+.get ol{text-align:left;max-width:60ch}
+footer{padding:28px max(5vw,18px);color:var(--soft);font-size:15px;border-top:1px solid #ffffff1f}
+@media(max-width:820px){.two,.pics{grid-template-columns:minmax(0,1fr)}.pics .big{grid-column:auto;grid-row:auto}.pics .big img{height:auto;aspect-ratio:16/9}dl{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:not(.keep){display:none}.hero{background:#0a1626 url(hero.jpg) 53% 0/auto 420px no-repeat;min-height:0;padding-top:330px}.hero::before{height:420px;background:linear-gradient(#0a162600 60%,#0a1626)}}
+@media(min-width:1100px){.hero{background-size:140% auto;background-position:0 35%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><b>Acorn</b><a href="#game">The game</a><a href="#friends">With friends</a><a href="#keys">Controls</a><a class="keep" href="#play">Play</a></nav>
+
+<header class="hero band"><div class="in">
+<h1>Acorn<span>Lost in the Hollow Wood</span></h1>
+<p>A round little deer is looking for his mother. The ghosts that took her are looking for him.</p>
+<div><a class="btn" href="play/">Play free<small>In your browser, nothing to install</small></a></div>
+</div></header>
+
+<main>
+<section class="band" id="game"><div class="in two">
+<div><h2>Every night, he hears her song</h2>
+<p>It comes from deep inside the wood. So Acorn stands up on two feet, lights his heart, and walks in.</p>
+<p>You jump, float, and burn ghosts away with his glowing heart. It is a little bit scary, but not a lot.</p></div>
+<img src="bow.jpg" alt="Acorn finds a glowing magic bow on a stone in the moonlit forest" width="1600" height="900">
+</div></section>
+
+<section class="band ember"><div class="in">
+<h2>Find the weapons. Face the bosses.</h2>
+<p style="margin-top:16px">Hit, change your weapon, and hit again, fast. That is a combo, and it freezes them.</p>
+<div class="pics" id="pics"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>14 levels, all the way to the throne</h2>
+<ul class="path" id="path"></ul>
+<p style="margin-top:32px">Every level hides two chests. Spend what you win in the shop on new characters with their own powers, new skins, and a face you shape yourself.</p>
+</div></section>
+
+<section class="band deep" id="friends"><div class="in two">
+<div><h2>Play the whole story with 1 or 2 friends</h2>
+<p>No account and no payment. More friends means more ghosts and stronger bosses.</p>
+<ol class="steps">
+<li>Press <b>M</b> on a PC, or tap <b>Play with friends</b> on a phone. Host a game, and choose <b>Invite a friend far away</b>.</li>
+<li>Send the invitation to your friend in a chat.</li>
+<li>Your friend joins with it and sends you an answer.</li>
+<li>Paste the answer. You are together!</li>
+</ol>
+<p class="note">Only play with people you know: your computers can see each other's internet address. Some internet connections block direct play.</p></div>
+<img src="friends.jpg" alt="A deer and a hare walk through the wood together" width="1600" height="900" loading="lazy">
+</div></section>
+
+<section class="band" id="keys"><div class="in">
+<h2>Controls</h2>
+<dl id="keylist"></dl>
+<p class="note" style="margin-top:28px">You can also use a gamepad.</p>
+</div></section>
+
+<section class="band ember" id="play"><div class="in get">
+<h2>Play Acorn</h2>
+<a class="btn" href="play/">Play free<small>PC or phone, about 120 MB in all</small></a>
+<ol class="steps">
+<li>Open the game and press <b>Play</b>. The first time takes a while.</li>
+<li>On a phone, turn it sideways. Use Wi-Fi if you can.</li>
+</ol>
+<p class="note">The game has only been tested on one Windows 11 PC so far, so it may be slow on some phones. A bigger PC download with better graphics is coming later.</p>
+</div></section>
+</main>
+
+<footer><div class="in">Acorn: Lost in the Hollow Wood. A free game, made with Unity, Blender, and the help of Claude, an AI. This site has no ads and does not track you.</div></footer>
+
+<script>
+{
+const put=(id,list,f)=>document.getElementById(id).innerHTML=list.map(f).join('');
+put('pics',[['stag','The Hollow Stag, who took her'],['wolf','The Grave Wolf'],['light','His heart-light burns the ghosts'],['snow','The White Silence'],['fox','Playing as the fox in the Bear\'s Den'],['throne','The way to the Hollow Throne']],([f,t],i)=>`<figure class="${i?'':'big'}"><img src="${f}.jpg" alt="${t}" width="1600" height="900" loading="lazy"><figcaption>${t}</figcaption></figure>`);
+put('path',['The Hollow Wood','The Drowned Graves','The Burning Hollow',"The Moon's Ring",'The Ember Meadow',"The Wolf's Orchard",'The White Silence',"The Bear's Den",'The Old Roots','The Briar Maze','Crow Hill','The Pumpkin Graves','The Sunken Wood','The Hollow Throne'],n=>`<li>${n}</li>`);
+put('keylist',[['Move','W A S D'],['Jump, then float','Space'],['Heart-light','E'],['Attack','Left click or F'],['Aim the bow','Mouse'],['Super attack','Q'],['Belly slam','Right click or Shift'],['Your power','C'],['Change weapon','1 to 9, or wheel'],['First person','V'],['Pause','Esc'],['Friends / shop, on the title','M / B']],([a,k])=>`<div><dt>${a}</dt><dd>${k}</dd></div>`);
+}
+</script>
+</body>
+</html>
