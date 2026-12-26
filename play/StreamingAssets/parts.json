@@ -1,0 +1,101 @@
+{
+    "shared": [
+        {
+            "name": "base.bundle",
+            "hash": "ef08af4cc887790ac7d03fea51deb589",
+            "size": 16855888
+        },
+        {
+            "name": "sounds.bundle",
+            "hash": "55f6478b35087f457ba7b0f6014d817c",
+            "size": 9710704
+        },
+        {
+            "name": "pictures0.bundle",
+            "hash": "50141513736b9eba9581fb24f1a0a815",
+            "size": 6844448
+        },
+        {
+            "name": "pictures1.bundle",
+            "hash": "f2711ddf66773602a5121088abb94db0",
+            "size": 7034928
+        },
+        {
+            "name": "pictures2.bundle",
+            "hash": "57e640571c9f652a2227ea45f7aeb476",
+            "size": 6443904
+        }
+    ],
+    "levels": [
+        {
+            "name": "level1.bundle",
+            "hash": "dc881ca444e3b3112de0ad1a7efd9eef",
+            "size": 3674064
+        },
+        {
+            "name": "level2.bundle",
+            "hash": "762cb545ba0c3b0b62ddd59fb27f84cb",
+            "size": 3796176
+        },
+        {
+            "name": "level3.bundle",
+            "hash": "0d4cabc44c7c75d77c8d9a4b6bed8606",
+            "size": 4349216
+        },
+        {
+            "name": "level4.bundle",
+            "hash": "35b9719b92e7647bb8acebe6e73ebac8",
+            "size": 2946176
+        },
+        {
+            "name": "level5.bundle",
+            "hash": "ad8a3f8beb5b9ebc06d89e427719c431",
+            "size": 4286368
+        },
+        {
+            "name": "level6.bundle",
+            "hash": "4c76e190d63822beb05c063af5b2fa20",
+            "size": 6629904
+        },
+        {
+            "name": "level7.bundle",
+            "hash": "068804d4c4327720baee39471523ed67",
+            "size": 4832288
+        },
+        {
+            "name": "level8.bundle",
+            "hash": "3f989b791cf7fca71d26146ac184c78e",
+            "size": 6250496
+        },
+        {
+            "name": "level9.bundle",
+            "hash": "3ed1d61dbb0f22ab49fb074b9216b4cd",
+            "size": 5142576
+        },
+        {
+            "name": "level10.bundle",
+            "hash": "b3f1fbbf08c15351dd7974d860e3ecaf",
+            "size": 6815008
+        },
+        {
+            "name": "level11.bundle",
+            "hash": "438f1b4e4457108f9ed116c223602f3c",
+            "size": 4715424
+        },
+        {
+            "name": "level12.bundle",
+            "hash": "3daf3f7e9b62f180edcafa2ff2fdd562",
+            "size": 5864160
+        },
+        {
+            "name": "level13.bundle",
+            "hash": "1d5a8077e259c4c87b4f701ea8701a5d",
+            "size": 4251792
+        },
+        {
+            "name": "level14.bundle",
+            "hash": "13337db3081fbca6546e46455dd1e0a6",
+            "size": 5796464
+        }
+    ]
+}
