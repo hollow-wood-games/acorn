@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000">
+<title>Acorn - Lost in the Hollow Wood</title>
+<meta name="claude:search" content="Acorn - Lost in the Hollow Wood: a slightly spooky 3D adventure game that plays in the browser on a phone or computer. You are a round little deer on two feet, looking for his mother in a dark forest full of ghosts. 14 levels, bosses, weapons, combos and a shop. Touch controls on phones, keyboard and mouse on computers.">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:system-ui,sans-serif;color:#f5e6c8}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+#cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 30%,#1b2a45,#05070d 75%);text-align:center;z-index:2}
+h1{margin:0;font-size:min(16vh,13vw);letter-spacing:.06em;line-height:1}p{margin:0;font-size:max(15px,2.6vh);opacity:.85;padding:0 6vw}
+button{font:700 max(20px,4.4vh) system-ui,sans-serif;color:#1a1206;background:#ffc75c;border:0;border-radius:14px;padding:16px 54px}
+#rail{width:min(60vw,560px);height:8px;background:#ffffff22;border-radius:4px;overflow:hidden}#bar{height:100%;width:0;background:#ffc75c}
+#turn{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#05070d;z-index:3;font-size:7vw;text-align:center;padding:8vw}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="cover"><h1>ACORN</h1><p>Lost in the Hollow Wood</p><button id="play">PLAY</button><div id="rail" hidden><div id="bar"></div></div><p id="note">The first time takes a while: it has to download.</p></div>
+<div id="turn">Turn your phone sideways</div>
+<script>try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch (e) {} // Unity's touch code fails with these; it has its own way without them</script>
+<script>
+// Two big files are stored in two parts each; this joins them again while loading.
+{
+  const real = window.fetch.bind(window), split = { "Web.wasm.unityweb": 2, "base.bundle": 2 };
+  window.fetch = async (what, how) => {
+    const url = new URL(typeof what === "string" ? what : what.url || what, location.href), n = split[url.pathname.split("/").pop()];
+    if (!n) return real(what, how);
+    const head = how && how.method === "HEAD";
+    const got = await Promise.all([...Array(n).keys()].map(i => real(url.origin + url.pathname + "." + i, head ? { method: "HEAD" } : undefined)));
+    const bad = got.find(r => !r.ok); if (bad) return bad;
+    const parts = head ? null : await Promise.all(got.map(r => r.blob()));
+    const all = parts && new Blob(parts), h = { "Content-Type": "application/octet-stream" };
+    if (all) h["Content-Length"] = all.size;
+    const res = new Response(all, { status: 200, headers: h });
+    Object.defineProperty(res, "url", { value: url.href });
+    return res;
+  };
+}
+</script>
+<script src="Build/Web.loader.js"></script>
+<script>
+const $ = id => document.getElementById(id), canvas = $("unity-canvas"), touch = matchMedia("(pointer: coarse)").matches;
+const config = { arguments: [], dataUrl: "Build/Web.data.unityweb", frameworkUrl: "Build/Web.framework.js.unityweb", codeUrl: "Build/Web.wasm.unityweb", streamingAssetsUrl: "StreamingAssets", companyName: "Hollow Wood", productName: "Acorn - Lost in the Hollow Wood", productVersion: "0.1.0", matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(devicePixelRatio || 1, touch ? 2 : 1.5), autoSyncPersistentDataPath: true,
+  showBanner: (m, t) => { console[t === "error" ? "error" : "warn"](m); if (t === "error") { $("cover").hidden = false; $("note").textContent = m; } } };
+function big() { const e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen; if (touch && f && !document.fullscreenElement) Promise.resolve(f.call(e, { navigationUI: "hide" })).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {}); }
+document.addEventListener("contextmenu", e => e.preventDefault()); document.addEventListener("gesturestart", e => e.preventDefault());
+canvas.addEventListener("touchend", big);
+$("play").onclick = () => {
+  big(); $("play").hidden = true; $("rail").hidden = false; $("note").textContent = "Waking the forest...";
+  createUnityInstance(canvas, config, k => { $("bar").style.width = 100 * k + "%"; }).then(u => { window.game = u; $("cover").hidden = true; canvas.focus(); }).catch(e => { $("note").textContent = "This browser could not start the game: " + e; });
+};
+</script>
+</body>
+</html>
